@@ -1,6 +1,6 @@
 #!/bin/bash
 pkg update -y
-pkg install zsh git figlet neofetch lolcat -y
+pkg install zsh git figlet neofetch -y
 mkdir -p ~/.termux
 cp colors.properties ~/.termux/colors.properties
 cp zshrc ~/.zshrc
