@@ -9,8 +9,7 @@
     "cpu",
     "uptime",
     "packages",
-    "display",
-    "terminal",
+    "display"‚
     "shell",
     "memory",
     { "type": "custom", "key": "GitHub", "format": "https://github.com/CenTsuPH/centsu" }
