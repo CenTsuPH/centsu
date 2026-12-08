@@ -1,6 +1,14 @@
 clear
 fastfetch
-PROMPT='%F{magenta}🪪 %f%F{black}%K{#FF9A8B} 💻~ %k%f %F{#FF9A8B}────────────────────────────────%f %F{black}%K{#B8B8FF} %* 🕐 %k%f
-%F{magenta}╰─%f %F{green}❯%f '
+
+source ~/.zsh-autosuggestions/zsh-autosuggestions.zsh
+source ~/.zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
+# Gawing RED yung suggestion para kita sa Black background
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=red'
+ZSH_AUTOSUGGEST_STRATEGY=(history completion)
+
+PROMPT='%F{black}%K{red} 🪪 %k%f%F{black}%K{white} 💻~ %k%f %F{red}────────────────────────────────%f %F{white}%K{red} %* 🕐 %k%f
+%F{red}╰─%f %F{white}❯%f '
 alias ls='eza --icons --color=always'
 alias ll='eza -l --icons'
