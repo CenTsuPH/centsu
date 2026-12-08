@@ -10,25 +10,28 @@ echo ""
 read -p "Gusto mo ba i-run yung Debian PC? [y/n]: " choice
 
 if [[ "$choice" == "y" || "$choice" == "Y" ]]; then
-  echo "Opening Debian PC..."
+  echo "Opening Debian PC with Audio..."
   pkg install -y proot-distro termux-x11-nightly pulseaudio
   proot-distro install debian 2>/dev/null
 
-  # Install Desktop sa loob ng Debian - isang beses lang
-  proot-distro login debian -- bash -c "apt update -y; apt install -y xfce4 xfce4-goodies dbus-x11 tigervnc-standalone-server firefox-esr -y"
+  # Install Desktop + Audio sa loob ng Debian
+  proot-distro login debian -- bash -c "apt update -y; apt install -y xfce4 xfce4-goodies dbus-x11 pulseaudio pavucontrol firefox-esr -y"
 
-  # Start Display
+  # Audio Fix - Termux Side
   pkill -f "termux-x11" 2>/dev/null
-  termux-x11 :0 &
-  sleep 2
+  pulseaudio --kill 2>/dev/null
   pulseaudio --start --exit-idle-time=-1
   pacmd load-module module-native-protocol-tcp auth-ip-acl=127.0.0.1 auth-anonymous=1
 
+  # Start Display
+  termux-x11 :0 &
+  sleep 2
+
   echo ""
   echo "Buksan mo na yung Termux:X11 app at pindutin Start display!"
-  echo "Magbubukas na yung totoong PC..."
+  echo "May Audio na to boss!"
 
-  # Pasok sa Debian Desktop
+  # Pasok sa Debian PC with Audio
   proot-distro login debian -- env DISPLAY=:0 PULSE_SERVER=tcp:127.0.0.1 dbus-launch --exit-with-session startxfce4
 else
   echo "Okay boss, hindi muna binuksan."
