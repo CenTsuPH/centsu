@@ -1,42 +1,35 @@
 #!/bin/bash
-# CenTsu - 1 Click Debian OS
-
-# Kung wala pang Debian, install muna
-if [ ! -d $PREFIX/var/lib/proot-distro/installed-rootfs/debian ]; then
-  pkg update -y
-  pkg install -y proot-distro
-  proot-distro install debian
-fi
-
-# Setup display sa loob ng Debian - isang beses lang
-proot-distro login debian -- bash -c "
-if [ ! -f ~/.config/fastfetch/config.jsonc ]; then
-  apt update -y && apt install -y fastfetch zsh neofetch -y
-  mkdir -p ~/.config/fastfetch
-  cat > ~/.config/fastfetch/config.jsonc << 'FAST'
-{
-  \"logo\": { \"source\": \"debian\", \"padding\": { \"right\": 2 } },
-  \"display\": { \"separator\": \" • \" },
-  \"modules\": [
-    { \"type\": \"title\", \"format\": \"CenTsu\" },
-    \"os\",
-    \"kernel\",
-    \"uptime\",
-    \"shell\",
-    \"cpu\",
-    \"memory\",
-    \"disk\"
-  ]
-}
-FAST
-  echo 'clear' >> ~/.bashrc
-  echo 'fastfetch' >> ~/.bashrc
-  echo 'clear' >> ~/.zshrc
-  echo 'fastfetch' >> ~/.zshrc
-fi
-"
-
-# Auto Run - Pasok agad sa Debian
 clear
-echo "Starting Debian OS..."
-proot-distro login debian
+echo "=================================="
+echo "  CenTsu - Debian PC Launcher"
+echo "=================================="
+echo ""
+echo "Starting in 3 seconds..."
+sleep 3
+echo ""
+read -p "Gusto mo ba i-run yung Debian PC? [y/n]: " choice
+
+if [[ "$choice" == "y" || "$choice" == "Y" ]]; then
+  echo "Opening Debian PC..."
+  pkg install -y proot-distro termux-x11-nightly pulseaudio
+  proot-distro install debian 2>/dev/null
+
+  # Install Desktop sa loob ng Debian - isang beses lang
+  proot-distro login debian -- bash -c "apt update -y; apt install -y xfce4 xfce4-goodies dbus-x11 tigervnc-standalone-server firefox-esr -y"
+
+  # Start Display
+  pkill -f "termux-x11" 2>/dev/null
+  termux-x11 :0 &
+  sleep 2
+  pulseaudio --start --exit-idle-time=-1
+  pacmd load-module module-native-protocol-tcp auth-ip-acl=127.0.0.1 auth-anonymous=1
+
+  echo ""
+  echo "Buksan mo na yung Termux:X11 app at pindutin Start display!"
+  echo "Magbubukas na yung totoong PC..."
+
+  # Pasok sa Debian Desktop
+  proot-distro login debian -- env DISPLAY=:0 PULSE_SERVER=tcp:127.0.0.1 dbus-launch --exit-with-session startxfce4
+else
+  echo "Okay boss, hindi muna binuksan."
+fi
